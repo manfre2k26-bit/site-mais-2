@@ -1,0 +1,20 @@
+[[redirects]]
+  from = "/checkout"
+  to = "https://seupagamentoseguro.org.ua/c/8a68541ea6
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/checkout/*"
+  to = "https://seupagamentoseguro.org.ua/c/8a68541ea6"
+  status = 301
+  force = true
+
+# Evita que o navegador sirva versoes antigas em cache (ex.: botoes que
+# apontavam pro gateway antigo). Todo recurso e revalidado antes de usar:
+# retorna 304 se nao mudou (leve), garantindo que o funil esteja sempre
+# na versao mais recente.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
